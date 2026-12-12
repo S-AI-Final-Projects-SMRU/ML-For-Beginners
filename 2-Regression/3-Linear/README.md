@@ -399,3 +399,17 @@ In this lesson we learned about Linear Regression. There are other important typ
 ## Assignment 
 
 [Build a Model](assignment.md)
+
+
+---
+
+## Applied Lab Extension: Regression Evaluation — Offline Service Adapter (`R37-T005`)
+
+See [applied-labs/r37-t005/README.md](applied-labs/r37-t005/README.md) for a bounded **offline service adapter example** (Python 3 standard library only; no live network calls or external ML packages) wrapping a deterministic linear predictor (`y_hat = 2.0 * x + 1.0`) and computing `MAE`, `MSE`, `RMSE`, and `max_abs_error` with strict input validation.
+
+- **Prerequisites:** Python 3 standard library only (no model downloads, GPU, or external services).
+- **Invocation:**
+  - `python3 2-Regression/3-Linear/applied-labs/r37-t005/example.py`
+  - `python3 -m unittest discover -s 2-Regression/3-Linear/applied-labs/r37-t005 -p "test_*.py" -v`
+- **Expected output:**
+  - `features=[1.0, 2.0, 3.0, 4.0]`, `y_true=[3.0, 5.0, 8.0, 10.0]` -> `preds=[3.0, 5.0, 7.0, 9.0]`, `mae=0.5`, `mse=0.5`, `rmse=0.7071067811865476`.
