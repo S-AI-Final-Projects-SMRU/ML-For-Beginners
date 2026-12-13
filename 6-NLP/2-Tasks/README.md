@@ -218,11 +218,12 @@ In the next few lessons you will learn more about sentiment analysis. Research t
 
 ## Applied Lab Extension: Cosine-Similarity Lookup (`R37-T004`)
 
-See [applied-labs/r37-t004/README.md](applied-labs/r37-t004/README.md) for a bounded **deterministic vector-lookup example** (Python 3 standard library only; no pretrained embeddings or external services) verifying cosine-similarity invariants (`sim(v, v) == 1.0`, symmetry, zero-norm rejection) and emitting a candidate-by-candidate state trace over a 4-vector local fixture.
+See [applied-labs/r37-t004/README.md](applied-labs/r37-t004/README.md) for a bounded **deterministic vector-lookup example** (Python 3 standard library only; no pretrained embeddings or external services) verifying cosine-similarity invariants, returning `None` (`UNDEFINED_SIMILARITY`) as the documented sentinel for zero-norm vectors, and emitting a candidate-by-candidate `TraceStep` state trace linked to the final ranking.
 
 - **Prerequisites:** Python 3 standard library only (no model downloads, GPU, or external services).
 - **Invocation:**
   - `python3 6-NLP/2-Tasks/applied-labs/r37-t004/example.py`
   - `python3 -m unittest discover -s 6-NLP/2-Tasks/applied-labs/r37-t004 -p "test_*.py" -v`
 - **Expected output:**
-  - Query `(1.0, 0.0, 0.0)` ranks `doc_nlp` (`1.0`) -> `doc_related` (`0.8`) -> `doc_ortho` (`0.0`) -> `doc_opposite` (`-1.0`) with a 4-step `TraceStep` log.
+  - `SIM([1,0], [1,0]): 1.0`, `SIM([1,0], [0,1]): 0.0`, `SIM([0,0], [1,0]): None`
+  - Query `(1.0, 0.0, 0.0)` ranks `(('doc_nlp', 1.0), ('doc_related', 0.8), ('doc_ortho', 0.0), ('doc_opposite', -1.0))` with 4 `TraceStep` records whose final `(best_id_so_far, best_score_so_far)` matches `ranked[0]`.
