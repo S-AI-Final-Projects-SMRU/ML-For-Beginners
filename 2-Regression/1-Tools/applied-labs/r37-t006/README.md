@@ -1,18 +1,20 @@
 # R37-T006: Typed Tool Dispatch — Refactor the Teaching Example
 
-> **Simulation / Fixture Notice:** Uses Python 3 standard library (`enum`, `dataclasses`, `math`) and small in-memory numeric fixtures only. Does **not** require scikit-learn, Jupyter notebooks, external datasets, or network access.
+> **Simulation / Fixture Notice:** Uses Python 3 standard library (`json`, `math`, `typing`) and local JSON string fixtures only. This is a **local contract fixture**, **not** a full MCP transport implementation, network server, or scikit-learn runtime.
 
-## Connection to `2-Regression/1-Tools` ("Introduction to Regression")
-In `2-Regression/1-Tools/README.md`, beginners are introduced to the Python regression toolchain and exploratory helpers. This lab refactors ad-hoc untyped tool branching into an explicit `ToolName` enum, frozen `ToolRequest` / `ToolResponse` dataclasses, and a validated `TOOL_REGISTRY` dispatch table.
+## Connection to `2-Regression/1-Tools` ("Get started with Python and Scikit-learn for regression models")
+In `2-Regression/1-Tools/README.md`, learners configure Python tooling and structured function calls. This lab demonstrates safe local JSON tool dispatch with an explicit allowlist (`add`, `multiply`), numeric argument validation, and structured error envelopes, refactored cleanly from a working baseline (`dispatch_json_call_baseline`) by extracting `validate_numeric_arguments` while preserving identical outputs.
 
-## Scenarios Covered
-- **Normal:** Dispatches `"mean"` (`20.0`), `ToolName.MIN_MAX_RANGE` (`20.0`), and `"mse"` (`0.666667`) into typed `ToolResponse` objects.
-- **Boundary:** Case/whitespace normalization (`"  MEAN "`) and single-element inputs (`[7.5]`, `[4.0]`).
-- **Failure:** Unknown tool names, missing/mismatched `reference` for `"mse"`, empty sequences, and `NaN`/`inf` inputs raise `ValueError`.
+## Contract & Refactoring Focus
+- **Allowlisted tools:** `add(a, b)` -> `{"ok": True, "tool": "add", "result": 5}` for `(2, 3)`; `multiply(a, b)` -> `{"ok": True, "tool": "multiply", "result": 6}` for `(2, 3)`.
+- **Structured errors (no exceptions raised):** Unknown tools (`"divide"`) and non-numeric arguments (e.g., `"a": "2"`, booleans, missing keys, malformed JSON) return `{"ok": False, "tool": ..., "error": {"code": ..., "message": ...}}`.
+- **No side effects on failure:** Failed calls never execute any tool handler (`execution_log` stays empty).
+- **Extracted responsibility & equivalence:** `validate_numeric_arguments` is extracted from `dispatch_json_call_baseline` into `dispatch_json_call`, and tests verify exact before/after equivalence across the full fixture.
 
 ## Where Simplifications Stop
-- Full scikit-learn `LinearRegression` training, diabetes dataset loading, matplotlib plotting, and CLI argument parsing are intentionally omitted.
+- Full MCP JSON-RPC transport, stdio/HTTP framing, scikit-learn `LinearRegression`, and diabetes dataset plotting are intentionally omitted.
 
 ## Run & Verify
 - Run example: `python3 2-Regression/1-Tools/applied-labs/r37-t006/example.py`
 - Run unit tests: `python3 -m unittest discover -s 2-Regression/1-Tools/applied-labs/r37-t006 -p "test_*.py" -v`
+- Trigger deliberate wrong-result failure (`exit code 1`): `DELIBERATE_FAIL_R37_T006=1 python3 -m unittest discover -s 2-Regression/1-Tools/applied-labs/r37-t006 -p "test_*.py" -v`

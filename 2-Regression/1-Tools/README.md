@@ -230,13 +230,14 @@ Read more about the concept of regression and think about what kinds of question
 
 ## Applied Lab Extension: Typed Tool Dispatch (`R37-T006`)
 
-See [applied-labs/r37-t006/README.md](applied-labs/r37-t006/README.md) for a bounded **typed tool dispatch refactoring** (Python 3 standard library only; no scikit-learn or notebook runtime required) replacing ad-hoc string branching with a `ToolName` enum, frozen `ToolRequest` / `ToolResponse` dataclasses, and a validated `TOOL_REGISTRY` dispatcher.
+See [applied-labs/r37-t006/README.md](applied-labs/r37-t006/README.md) for a bounded **local JSON tool-call dispatch refactoring** (Python 3 standard library only; local contract fixture, not a full MCP transport implementation) dispatching allowlisted `add(a, b)` and `multiply(a, b)` calls, validating numeric arguments in an extracted `validate_numeric_arguments` helper, returning structured error dicts on unknown tools or invalid arguments without executing any tool, and proving equivalence with `dispatch_json_call_baseline`.
 
 - **Prerequisites:** Python 3 standard library only (no model downloads, GPU, or external services).
 - **Invocation:**
   - `python3 2-Regression/1-Tools/applied-labs/r37-t006/example.py`
   - `python3 -m unittest discover -s 2-Regression/1-Tools/applied-labs/r37-t006 -p "test_*.py" -v`
 - **Expected output:**
-  - `mean` on `[10.0, 20.0, 30.0]` -> `ToolResponse(tool=ToolName.MEAN, result=20.0, sample_count=3)`
-  - `min_max_range` on `[10.0, 20.0, 30.0]` -> `ToolResponse(tool=ToolName.MIN_MAX_RANGE, result=20.0, sample_count=3)`
-  - `mse` on `[2.0, 4.0, 6.0]` vs `[2.0, 5.0, 5.0]` -> `ToolResponse(tool=ToolName.MSE, result=0.6666666666666666, sample_count=3)`
+  - `{"tool": "add", "arguments": {"a": 2, "b": 3}}` -> `{'ok': True, 'tool': 'add', 'result': 5}`
+  - `{"tool": "multiply", "arguments": {"a": 2, "b": 3}}` -> `{'ok': True, 'tool': 'multiply', 'result': 6}`
+  - `{"tool": "divide", "arguments": {"a": 2, "b": 3}}` -> `{'ok': False, 'tool': 'divide', 'error': {'code': 'unknown_tool', 'message': "Tool 'divide' is not in allowlist ('add', 'multiply')"}}`
+  - `{"tool": "add", "arguments": {"a": "2", "b": 3}}` -> `{'ok': False, 'tool': 'add', 'error': {'code': 'invalid_arguments', 'message': "Arguments 'a' and 'b' must be finite numbers, got a='2', b=3"}}`
