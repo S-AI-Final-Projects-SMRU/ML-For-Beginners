@@ -107,6 +107,10 @@ def run_offline_evaluation(
 
 
 if __name__ == "__main__":
+    contract_metrics = evaluate_predictions([1, 2, 3], [1, 3, 2])
+    print("CONTRACT [1,2,3] vs [1,3,2]:", contract_metrics)
+    identical_metrics = evaluate_predictions([1, 2, 3], [1, 2, 3])
+    print("IDENTICAL [1,2,3] vs [1,2,3]:", identical_metrics)
     sample_x = [1.0, 2.0, 3.0, 4.0]
     sample_y = [3.0, 5.0, 8.0, 10.0]
     preds, metrics = run_offline_evaluation(sample_x, sample_y)
