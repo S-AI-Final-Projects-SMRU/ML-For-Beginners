@@ -330,3 +330,17 @@ Before you apply clustering algorithms, as we have learned, it's a good idea to 
 ## Assignment
 
 [Research other visualizations for clustering](assignment.md)
+
+
+---
+
+## Applied Lab Extension: Nearest-Centroid Failure & Recovery (`R37-T008`)
+
+See [applied-labs/r37-t008/README.md](applied-labs/r37-t008/README.md) for a bounded **nearest-centroid assignment failure and recovery example** (Python 3 standard library only; no scikit-learn or dataset download required) illustrating empty-cluster starvation (`RuntimeError` when `recover_empty=False`) and deterministic farthest-point centroid recovery (`recover_empty=True`).
+
+- **Prerequisites:** Python 3 standard library only (no model downloads, GPU, or external services).
+- **Invocation:**
+  - `python3 5-Clustering/1-Visualize/applied-labs/r37-t008/example.py`
+  - `python3 -m unittest discover -s 5-Clustering/1-Visualize/applied-labs/r37-t008 -p "test_*.py" -v`
+- **Expected output:**
+  - `sample_points=[(0.0, 0.0), (0.0, 2.0), (10.0, 10.0), (10.0, 12.0)]`, `bad_centroids=[(0.0, 1.0), (999.0, 999.0)]` -> `empty_cluster_indices=(1,)`, `recovered_centroids=((0.0, 1.0), (10.0, 12.0))`, `assignments=(0, 0, 1, 1)`
