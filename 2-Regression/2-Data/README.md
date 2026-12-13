@@ -284,3 +284,17 @@ Take a look at the many ways to visualize data. Make a list of the various libra
 ## Assignment
 
 [Exploring visualization](assignment.md)
+
+
+---
+
+## Applied Lab Extension: Worked Regression Evaluation (`R37-T007`)
+
+See [applied-labs/r37-t007/README.md](applied-labs/r37-t007/README.md) for a bounded **worked regression evaluation example with checks** (Python 3 standard library only; no external CSV files or ML packages required) computing per-sample residuals (`actual - predicted`), `MAE`, `MSE`, `RMSE`, and `R^2` (returning `None` when target variance is zero).
+
+- **Prerequisites:** Python 3 standard library only (no model downloads, GPU, or external services).
+- **Invocation:**
+  - `python3 2-Regression/2-Data/applied-labs/r37-t007/example.py`
+  - `python3 -m unittest discover -s 2-Regression/2-Data/applied-labs/r37-t007 -p "test_*.py" -v`
+- **Expected output:**
+  - `actual=[10.0, 12.0, 15.0, 19.0]`, `predicted=[11.0, 12.0, 14.0, 17.0]` -> `MAE=1.0`, `MSE=1.5`, `RMSE=1.224744871391589`, `R2=0.8695652173913043`
