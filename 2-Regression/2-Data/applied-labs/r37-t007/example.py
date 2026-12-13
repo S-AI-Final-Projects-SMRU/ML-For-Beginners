@@ -98,10 +98,13 @@ def evaluate_worked_regression(
 
 
 if __name__ == "__main__":
-    # Worked fixture: 4 pumpkin price observations vs model predictions
-    actual_prices = [10.0, 12.0, 15.0, 19.0]
-    predicted_prices = [11.0, 12.0, 14.0, 17.0]
-    report = evaluate_worked_regression(actual_prices, predicted_prices)
+    # Worked contract fixture: truth=[1, 2, 3], prediction=[1, 3, 2]
+    truth = [1, 2, 3]
+    prediction = [1, 3, 2]
+    report = evaluate_worked_regression(truth, prediction)
     for row in report.rows:
         print(row)
-    print(f"MAE={report.mae}, MSE={report.mse}, RMSE={report.rmse}, R2={report.r_squared}")
+    print(f"WORKED [1,2,3] vs [1,3,2]: MAE={report.mae}, MSE={report.mse}, RMSE={report.rmse}, R2={report.r_squared}")
+
+    identical = evaluate_worked_regression(truth, truth)
+    print(f"IDENTICAL [1,2,3] vs [1,2,3]: MAE={identical.mae}, MSE={identical.mse}, RMSE={identical.rmse}, R2={identical.r_squared}")
