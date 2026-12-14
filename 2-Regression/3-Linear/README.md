@@ -399,3 +399,20 @@ In this lesson we learned about Linear Regression. There are other important typ
 ## Assignment 
 
 [Build a Model](assignment.md)
+
+
+---
+
+## Applied Lab Extension: Regression Evaluation — Offline Service Adapter (`R37-T005`)
+
+See [applied-labs/r37-t005/README.md](applied-labs/r37-t005/README.md) for a bounded **offline service adapter example** (Python 3 standard library only; no live network calls or external ML packages) wrapping a deterministic linear predictor (`y_hat = 2.0 * x + 1.0`) behind a callable interface and computing `MAE`, `MSE`, `RMSE`, and `max_abs_error` with strict input validation. This mock does not establish real latency, authentication, rate limits/outages, wire serialization, or real model accuracy.
+
+- **Prerequisites:** Python 3 standard library only (no model downloads, GPU, or external services).
+- **Invocation:**
+  - `python3 2-Regression/3-Linear/applied-labs/r37-t005/example.py`
+  - `python3 -m unittest discover -s 2-Regression/3-Linear/applied-labs/r37-t005 -p "test_*.py" -v`
+- **Expected output:**
+  - `CONTRACT [1,2,3] vs [1,3,2]: RegressionMetrics(count=3, mae=0.6666666666666666, mse=0.6666666666666666, rmse=0.816496580927726, max_abs_error=1.0)`
+  - `IDENTICAL [1,2,3] vs [1,2,3]: RegressionMetrics(count=3, mae=0.0, mse=0.0, rmse=0.0, max_abs_error=0.0)`
+  - `PREDS: [3.0, 5.0, 7.0, 9.0]`
+  - `METRICS: RegressionMetrics(count=4, mae=0.5, mse=0.5, rmse=0.7071067811865476, max_abs_error=1.0)`
