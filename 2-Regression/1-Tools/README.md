@@ -224,3 +224,20 @@ Read more about the concept of regression and think about what kinds of question
 ## Assignment
 
 [A different dataset](assignment.md)
+
+
+---
+
+## Applied Lab Extension: Typed Tool Dispatch (`R37-T006`)
+
+See [applied-labs/r37-t006/README.md](applied-labs/r37-t006/README.md) for a bounded **local JSON tool-call dispatch refactoring** (Python 3 standard library only; local contract fixture, not a full MCP transport implementation) dispatching allowlisted `add(a, b)` and `multiply(a, b)` calls, validating numeric arguments in an extracted `validate_numeric_arguments` helper, returning structured error dicts on unknown tools or invalid arguments without executing any tool, and proving equivalence with `dispatch_json_call_baseline`.
+
+- **Prerequisites:** Python 3 standard library only (no model downloads, GPU, or external services).
+- **Invocation:**
+  - `python3 2-Regression/1-Tools/applied-labs/r37-t006/example.py`
+  - `python3 -m unittest discover -s 2-Regression/1-Tools/applied-labs/r37-t006 -p "test_*.py" -v`
+- **Expected output:**
+  - `{"tool": "add", "arguments": {"a": 2, "b": 3}}` -> `{'ok': True, 'tool': 'add', 'result': 5}`
+  - `{"tool": "multiply", "arguments": {"a": 2, "b": 3}}` -> `{'ok': True, 'tool': 'multiply', 'result': 6}`
+  - `{"tool": "divide", "arguments": {"a": 2, "b": 3}}` -> `{'ok': False, 'tool': 'divide', 'error': {'code': 'unknown_tool', 'message': "Tool 'divide' is not in allowlist ('add', 'multiply')"}}`
+  - `{"tool": "add", "arguments": {"a": "2", "b": 3}}` -> `{'ok': False, 'tool': 'add', 'error': {'code': 'invalid_arguments', 'message': "Arguments 'a' and 'b' must be finite numbers, got a='2', b=3"}}`
