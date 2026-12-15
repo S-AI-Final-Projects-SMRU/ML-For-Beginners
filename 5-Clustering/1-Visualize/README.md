@@ -330,3 +330,20 @@ Before you apply clustering algorithms, as we have learned, it's a good idea to 
 ## Assignment
 
 [Research other visualizations for clustering](assignment.md)
+
+
+---
+
+## Applied Lab Extension: Nearest-Centroid Failure & Recovery (`R37-T008`)
+
+See [applied-labs/r37-t008/README.md](applied-labs/r37-t008/README.md) for a bounded **nearest-centroid 2D assignment failure and recovery example** (Python 3 standard library only; no scikit-learn or dataset download required) assigning 2D points to two fixed centroids `((0, 0), (4, 0))` via squared Euclidean distance with a declared first-centroid tie rule (`0`), rejecting invalid-dimensional or missing-data batches with explicit error messages, and recovering on the next valid batch.
+
+- **Prerequisites:** Python 3 standard library only (no model downloads, GPU, or external services).
+- **Invocation:**
+  - `python3 5-Clustering/1-Visualize/applied-labs/r37-t008/example.py`
+  - `python3 -m unittest discover -s 5-Clustering/1-Visualize/applied-labs/r37-t008 -p "test_*.py" -v`
+- **Expected output:**
+  - `CONTRACT [(1,0),(3,0),(2,0)] -> (0, 1, 0)`
+  - `BATCH: BatchRecoveryRecord(batch_name='invalid-1d-point', status='rejected', assignments=None, error_message='Invalid point at points[1]: expected 2D coordinates (length 2), got (2,)')`
+  - `BATCH: BatchRecoveryRecord(batch_name='missing-coordinate', status='rejected', assignments=None, error_message='Invalid or missing coordinate at points[1]: expected finite numbers, got (None, 0)')`
+  - `BATCH: BatchRecoveryRecord(batch_name='recovered-valid-batch', status='assigned', assignments=(0, 1, 0), error_message=None)`
