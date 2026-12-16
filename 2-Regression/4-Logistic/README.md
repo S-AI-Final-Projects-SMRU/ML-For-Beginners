@@ -393,3 +393,6 @@ Read the first few pages of [this paper from Stanford](https://web.stanford.edu/
 ## Assignment 
 
 [Retrying this regression](assignment.md)
+
+## Applied Lab: Classification Scenario Assessment (R37-T010)
+See [applied-labs/r37-t010/README.md](applied-labs/r37-t010/README.md) for threshold scenario evaluation and unit tests (local synthetic fixtures only, no real-world model accuracy claims).
