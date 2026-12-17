@@ -148,3 +148,12 @@ Here are items to watch and listen to:
 ## Assignment
 
 [Create a timeline](assignment.md)
+
+---
+
+## Applied Lab: Security-Scenario Rubric Evaluation (`R37-T009`)
+
+See [`applied-labs/r37-t009/README.md`](applied-labs/r37-t009/README.md) for a bounded local Python simulation evaluating three fictional historical ML scenarios (`asset`, `threat`, `control`, `residual_risk`). Automated checks verify structural completeness (`FAIL` if `asset` is missing) and lexical threat-control alignment (`REVIEW` if unrelated), while human review judges explanation depth.
+
+- **Invocation:** `python3 -m unittest discover -s 1-Introduction/2-history-of-ML/applied-labs/r37-t009 -p "test_*.py"`
+- **Expected Output:** Complete scenarios `PASS`, missing-asset `FAIL`, unrelated-control `REVIEW`, plus agreement rates across 3 controlled configurations (`n=2`, `n=4`, `n=6`) with no real-world model accuracy claims.
